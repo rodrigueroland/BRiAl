@@ -29,7 +29,7 @@
 #include "config.h"
 
 #ifndef PBORI_UNIQUE_SLOTS
-#  define PBORI_UNIQUE_SLOTS CUDD_UNIQUE_SLOTS // initial size of subtables
+#  define PBORI_UNIQUE_SLOTS 16 // reduced initial subtable size for >1M vars
 #endif
 
 #ifndef PBORI_CACHE_SLOTS

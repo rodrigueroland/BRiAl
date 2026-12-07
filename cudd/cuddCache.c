@@ -147,7 +147,11 @@ cuddInitCache(
 
     /* Round cacheSize to largest power of 2 not greater than the requested
     ** initial cache size. */
-    logSize = cuddComputeFloorLog2(ddMax(cacheSize,unique->slots/2));
+    {
+      unsigned int capSlots = unique->slots / 2;
+      if (capSlots > (1U << 22)) capSlots = (1U << 22);
+      logSize = cuddComputeFloorLog2(ddMax(cacheSize, capSlots));
+    }
     cacheSize = 1 << logSize;
     unique->acache = ALLOC(DdCache,cacheSize+1);
     if (unique->acache == NULL) {
