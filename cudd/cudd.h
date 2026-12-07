@@ -100,6 +100,8 @@ extern "C" {
 /* Constant declarations                                                     */
 /*---------------------------------------------------------------------------*/
 
+#include <polybori/config.h>
+
 #define CUDD_VERSION "2.5.0"
 
 #ifndef SIZEOF_VOID_P

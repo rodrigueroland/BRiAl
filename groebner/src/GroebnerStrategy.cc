@@ -679,7 +679,12 @@ void GroebnerStrategy::symmGB_F2(){
       std::vector<Polynomial> res = 
 	parallel_reduce(next, *this, steps(next.size()), max_growth);
 
-      for_each(res.rbegin(), std::find(res.rbegin(), res.rend(), 1),
+      auto it_one = std::find(res.rbegin(), res.rend(), 1);
+      if (it_one != res.rend()) {
+        addGenerator(*it_one);
+        return;
+      }
+      for_each(res.rbegin(), res.rend(),
 	       *this, &self::addAsYouWish);
     }
 }
